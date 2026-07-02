@@ -1,0 +1,28 @@
+{% extends 'librarian/nav.html' %}
+{% block content %}
+    <div style="display: flex;justify-content: center;margin-top: 5px;" >
+    <table  class="table-bordered">
+        <tr>
+            <th >SL.no</th>
+            <th>title</th>
+            <th>Author</th>
+            <th>Coverphoto</th>
+            <th>Numberofcopies</th>
+            <th>Category name</th>
+            <th>Action</th>
+        </tr>
+        {% for k in book %}
+        <tr>
+        <td>{{k.id}}</td>
+        <td>{{k.title}}</td>
+        <td>{{k.author}}</td>
+        <td><img src="{{k.coverphoto.url}}" alt="" width="200px" height="200px"></td>
+        <td>{{k.numberofcopies}}</td>
+        <td>{{k.categoryid}}</td>
+        <td><a href="{% url 'deletebooks' k.id %}" class="link-danger" onclick="return confirm('are you sure want to delete {{k.title}}')">Delete</a>||
+        <a href="{% url 'editbooks' k.id %}" class="link-warning">Edit</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+{% endblock %}

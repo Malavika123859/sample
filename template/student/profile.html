@@ -1,0 +1,28 @@
+{% extends 'student/nav.html'%}
+{% block content %}
+<div style="display: flex;justify-content: center;margin-top: 40px;">
+    <table class="table-bordered">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Profilephoto</th>
+            <th>Address</th>
+            <th>Username</th>
+            <th>Action</th>
+        </tr>
+        {% for i in p %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.age}}</td>
+            <td>{{i.gender}}</td>
+            <td><img src="{{i.profilephoto.url}}" alt="" width="100px" height="100px"></td>
+            <td>{{i.address}}</td>
+            <td>{{i.username}}</td>
+            <td><a href="{% url 'editprofile' i.id %}" class="link-warning">Edit</a></td>
+        
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+{% endblock %}

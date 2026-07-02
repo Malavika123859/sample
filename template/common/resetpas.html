@@ -1,0 +1,21 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<div style="display: flex;justify-content: center;margin-top: 5px;">
+    <form action="{% url 'reset' %}" method="post">
+        {% csrf_token %}
+        <h3 class="text-center">RESET PAGE</h3>
+        <label for="">Name:</label>
+        <input type="text" name="name" placeholder="enter name" class="form-control"><br>
+        <label for="">Age:</label>
+        <input type="number" name="age" placeholder="enter age" class="form-control"><br>
+        <label for="">Address:</label>
+        <textarea name="address" id="" placeholder="enter address" class="form-control"></textarea><br>
+        <input type="submit" value="submit" class="btn">
+    </form>
+</div>
+    {% for msg in messages %}
+    {% if messages %}
+    <script>alert('{{msg}}')</script>
+    {% endif %}
+    {% endfor %}
+{% endblock %}

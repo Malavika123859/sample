@@ -1,0 +1,34 @@
+{% extends 'student/nav.html' %}
+{% block content %}
+<div style="display: flex;justify-content: center;margin-top: 5px;">
+    {% for i in pr %}
+    <form action="{% url 'editprofile' i.id %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{i.name}}" class="form-control"><br>
+        <input type="number" name="age" value="{{i.age}}" class="form-control"><br>
+        {% if i.gender == 'male' %}
+        <label for="">male</label>
+        <input type="radio" name="gender" value="male" checked="true">
+        <label for="">Female</label>
+        <input type="radio" name="gender" value="female" >
+        {% elif i.gender == 'female' %}
+        <label for="">Female</label>
+        <input type="radio" name="gender" value="female" checked="true">
+        <label for="">Male</label>
+        <input type="radio" name="gender" value="male">
+        {% endif %}<br><br>
+        {% if i.profilephoto %}
+        <img src="{{i.profilephoto.url}}" alt="" width="100px" height="100px">
+        {% else %}
+        <p>no image</p>
+        {% endif %}
+        <label for="">Change image</label>
+        <input type="file" name="profilephoto"><br>
+        <textarea name="address" id="" >{{i.address}}</textarea><br>
+        <input type="text" name="username" value="{{i.username}}" class="form-control"><br>
+        <input type="submit" value="submit" class="btn">
+
+    </form>
+    {% endfor %}
+</div>
+{% endblock %}

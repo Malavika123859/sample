@@ -1,0 +1,30 @@
+{% extends 'student/nav.html' %}
+{% block content %}
+    <div style="display: flex;justify-content: center;margin-top: 10px;">
+    <table border="2" class="table-bordered">
+        <tr>
+            <th>bookname</th>
+            <th>coverphoto</th>
+            <th>author</th>
+            <th>Categoryname</th>
+            <th>numberofcopies</th>
+            <th>Action</th>
+        </tr>
+        {% for i in b %}
+        <tr>
+            <td>{{i.bookid.title}}</td>
+            <td><img src="{{i.bookid.coverphoto.url}}" alt="" width="100px" height="200px"></td>
+            <td>{{i.bookid.author}}</td>
+            <td>{{i.bookid.categoryid}}</td>
+            <td>{{i.bookid.numberofcopies}}</td>
+            <td>
+               {% if i.status == 'pending' %} 
+                <a href="{% url 'returnbok' i.id %}" class="link-info">ReturnBook</a></td>
+               {% else %}
+                <p>{{i.status}}</p>
+               {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+{% endblock %}

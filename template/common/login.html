@@ -1,0 +1,20 @@
+{% extends 'common/base.html'  %}
+{% block content %}
+<h3 class="text-center">Login</h3>
+    <div style="display: flex;justify-content: center;margin-top: 40px;">
+        
+    <form action="{% url 'login_user' %}" method="post" style="width: 300px;">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter username" class="form-control"><br><br>
+        <input type="password" name="password" placeholder="Enter password" class="form-control "><br><br>
+        <input type="submit" value="login"  class="form-control btn "><br><br>
+        <a href="{% url 'forgot'  %}" class="link-info text-center">Forgot Password</a>
+    </form>
+    </div>
+    <!-- <a href="{% url 'forgot'  %}">Forgot Password</a> -->
+    {% for msg in messages %}
+    {% if messages %}
+    <script>alert('{{msg}}')</script>
+    {% endif %}
+    {% endfor %}
+{% endblock %}

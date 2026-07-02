@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function(){
+        $('#category').change(function(){
+            var uid=$('#category').val()
+            $.ajax({
+                url:"{% url 'getbooks' %}",
+                data:{'co' : uid},
+                success:function(data){
+                    $('#books').html(data)
+                }
+            })
+        })
+    })
+</script>
+
+<body>
+    <select name="category" id="category">
+        <option value="">--select--</option>
+        {% for k in cn %}
+        <option value="{{k.id}}">{{k.categoryname}}</option>
+        {% endfor %}
+    </select>
+    <!-- <select name="books" id="books">
+        <option value="">--select--</option>
+    </select>
+     -->
+</body>
+</html>

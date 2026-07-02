@@ -1,0 +1,29 @@
+{% extends 'librarian/nav.html' %}
+{% block content %}
+    <div style="display: flex;justify-content: center;margin-top: 5px;">
+    {% for i in bok %}
+    <form action="{% url 'editbooks' i.id %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="text" name="title" value="{{i.title}}" class="form-control"><br>
+        <input type="text" name="author" value="{{i.author}}" class="form-control"><br>
+        {% if i.coverphoto %}
+        <img src="{{i.coverphoto.url}}" alt="" width="200px" height="200px" >
+        {% else %}
+        <p>no image</p>
+        {% endif %}
+        <label for="">Change image</label>
+        <input type="file" name="coverphoto" id="coverphoto">
+        <br>
+        <input type="number" name="numberofcopies" value="{{i.numberofcopies}}" class="form-control"><br>
+        <select name="categoryid" id="categoryid">
+            <option value="{{i.id}}">{{i.categoryid}}</option>
+        {% for k in c %}
+        <option value="{{k.id}}">{{k.categoryname}}</option>
+        {% endfor %}
+        </select>
+        <input type="submit" value="submit" class="btn">
+    {% endfor %}
+
+    </form>
+    </div>
+{% endblock %}

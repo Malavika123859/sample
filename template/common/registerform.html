@@ -1,0 +1,28 @@
+{% extends 'common/base.html' %}
+{% block content %}
+<h4 class="text-center">Registration Form</h4>
+    <div style="display: flex; justify-content: center;margin-top: 5px; " class="mb-5 mt-2" >
+    <form action="{% url 'form' %}" method="post" enctype="multipart/form-data" style="width: 300px;">
+        {% csrf_token %}
+        <input type="text" name="name" required placeholder="Name" class="form-control"><br>
+        <input type="number" name="age" placeholder="Age" class="form-control"><br>
+        <label for="">Gender:</label>
+        <input type="radio" value="female" name="gender" >
+        <label for="">Female</label>
+        <input type="radio" value="male" name="gender">
+        <label for="">Male</label><br>
+        <label for="">Profilephoto:</label>
+        <input type="file" name="profilephoto" value="profilephoto"><br>
+        <textarea name="address" id="" placeholder="enter address" class="form-control" ></textarea><br>
+        <input type="text" name="username" placeholder="enter username" class="form-control"><br>
+        <input type="password" name="password" placeholder="enter password" class="form-control"><br>
+        <input type="submit" value="Register" class="btn"><br>
+        <a href="{% url 'logout' %}" class="link-info text-center">logout</a>
+    </form>
+    </div>
+    {% for msg in messages %}
+    {% if messages %}
+    <script>alert('{{msg}}')</script>
+    {% endif %}
+    {% endfor %}
+{% endblock %}

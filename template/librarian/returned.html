@@ -1,0 +1,27 @@
+{% extends 'librarian/nav.html' %}
+{% block content %}
+    <div style="display: flex;justify-content: center;margin-top:auto;">
+    <table class="table-bordered">
+        <tr>
+            <th>title</th>
+            <th>Author</th>
+            <th>CategoryName</th>
+            <th>Numberofcopies</th>
+            <th>Coverphoto</th>
+            <th>Returned Date</th>
+            <th>Status</th>
+        </tr>
+        {% for k in rt %}
+            <td>{{k.bookid.title}}</td>
+            <td>{{k.bookid.author}}</td>
+            <td>{{k.bookid.categoryid}}</td>
+            <td>{{k.bookid.numberofcopies}}</td>
+            <td><img src="{{k.bookid.coverphoto.url}}" alt="" width="100px" height="100px"></td>
+            <td>{{k.returndate}}</td>
+            <td>{{k.status}}</td>
+            <td><a href="{% url 'accepted' k.id %}">Accept</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+{% endblock %}

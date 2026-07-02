@@ -1,0 +1,38 @@
+{% extends 'student/nav.html' %}
+{% block content %}
+    <div style="display: flex;justify-content: center;margin-top: 40px;">
+    <table class="table-bordered">
+        <tr>
+            <th>SL.no</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Coverphoto</th>
+            <th>Numberofcopies</th>
+            <th>Categoryname</th>
+            <th>Action</th>
+        </tr>
+        {% for k in data %}
+        <tr>
+            <td>{{k.id}}</td>
+            <td>{{k.title}}</td>
+            <td>{{k.author}}</td>
+            <td><img src="{{k.coverphoto.url}}" alt="" width="100px" height="200px"></td>
+            <td>{{k.numberofcopies}}</td>
+            <td>{{k.categoryid}}</td>
+            <td><a href="{% url 'getboks' k.id %}" class="link-info">Booking</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    {% endblock %}
+
+
+
+{% for msg in messages %}
+{% if messages %}
+<script>alert('{{msg}}')</script>
+{% endif %}
+{% endfor %}
+    
+</body>
+</html>
